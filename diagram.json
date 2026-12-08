@@ -1,0 +1,46 @@
+{
+  "version": 1,
+  "author": "Praktikum IoT",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "wokwi-esp32-devkit-v1", "id": "esp", "top": 43.1, "left": -120.2, "attrs": {} },
+    { "type": "wokwi-servo", "id": "servo_base", "top": -60, "left": 140, "attrs": {} },
+    { "type": "wokwi-servo", "id": "servo_shoulder", "top": 30, "left": 140, "attrs": {} },
+    { "type": "wokwi-servo", "id": "servo_elbow", "top": 120, "left": 140, "attrs": {} },
+    { "type": "wokwi-servo", "id": "servo_gripper", "top": 209.2, "left": 144, "attrs": {} },
+    {
+      "type": "wokwi-pushbutton-6mm",
+      "id": "btn1",
+      "top": 84.2,
+      "left": -172.8,
+      "attrs": { "color": "green" }
+    },
+    { "type": "wokwi-slide-switch", "id": "sw1", "top": 33.2, "left": 3.1, "attrs": {} }
+  ],
+  "connections": [
+    [ "esp:TX0", "$serialMonitor:RX", "", [] ],
+    [ "esp:RX0", "$serialMonitor:TX", "", [] ],
+    [ "servo_base:GND", "esp:GND.1", "black", [ "h-40", "v220" ] ],
+    [ "servo_base:V+", "esp:5V", "red", [ "h-50", "v240" ] ],
+    [ "servo_base:PWM", "esp:D13", "orange", [ "h-341.6", "v170.5" ] ],
+    [ "servo_shoulder:GND", "esp:GND.1", "black", [ "h-40", "v130" ] ],
+    [ "servo_shoulder:V+", "esp:5V", "red", [ "h-50", "v150" ] ],
+    [ "servo_shoulder:PWM", "esp:D14", "yellow", [ "h-101.6", "v-70.2", "h-220.8", "v131.2" ] ],
+    [ "servo_elbow:GND", "esp:GND.1", "black", [ "h-40", "v40" ] ],
+    [ "servo_elbow:V+", "esp:5V", "red", [ "h-50", "v60" ] ],
+    [
+      "servo_elbow:PWM",
+      "esp:D27",
+      "green",
+      [ "v12.6", "h-53.6", "v76.8", "h-220.8", "v-124.5" ]
+    ],
+    [ "servo_gripper:GND", "esp:GND.1", "black", [ "h-40", "v-48.8", "h-80.8", "v-22.2" ] ],
+    [ "servo_gripper:V+", "esp:5V", "red", [ "h-50", "v-30" ] ],
+    [ "servo_gripper:PWM", "esp:D26", "blue", [ "h-293.6", "v-138" ] ],
+    [ "btn1:1.r", "esp:D32", "green", [ "v0", "h10.4", "v28.8" ] ],
+    [ "btn1:2.r", "esp:GND.2", "green", [ "h0.8", "v86.8" ] ],
+    [ "sw1:1", "esp:GND.1", "green", [ "v0" ] ],
+    [ "sw1:2", "esp:D33", "green", [ "v9.6", "h28.9", "v-38.4", "h-182.4", "v86.4" ] ]
+  ],
+  "dependencies": {}
+}
